@@ -17,11 +17,12 @@ This repository contains the first set of openly available PEMs for connected an
 
 The released PEMs are designed as lightweight statistical models calibrated on a synthetic dataset of perception metrics collected comparing the ground-truth obejct states provided by CARLA-SUMO co-simulations and the output of the perception module of an Autoware-based vehicle. Specifically, we release PEMs for both the **detection** and the **validation** stage of Autoware's perception module, considering three commercially available rooftop LiDAR sensors from [Ouster](https://ouster.com/products/hardware/os2-lidar-sensor): the OS2-128, OS2-64, and OS1-64.
 
+You can try the PEMs online by visiting [this page](https://umh-networked-systems-lab.github.io/PEMs4CAD/). 
 You can find additional details about the PEMs and the employed methodology in our [paper](https://arxiv.org/abs/XXXX.XXXXX). If you use these PEMs, please cite our work: 
 ```bibtex
 @article{lusvarghi2026pems,
   title   = {Open Perception Error Models for Connected and Autonomous Driving Research},
-  author  = {L. Lusvarghi, M. Sepulcre, J. Gozalvez, S. Alacid Riquelme and J. Torres Gisbert},
+  author  = {Lusvarghi, L. and Sepulcre, M. and Gozalvez, J. and Alacid Riquelme, S. and Torres Gisbert, J.},
   year    = {2026},
   journal = {arXiv preprint arXiv:XXXX.XXXXX}
 }
