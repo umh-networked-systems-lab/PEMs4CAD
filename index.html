@@ -9,53 +9,79 @@
 body{margin:0 auto;padding:16px;max-width:1100px;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,sans-serif}
 h1{font-size:1.4rem;margin:0 0 4px}p.s{color:var(--mut);margin:0 0 14px}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px}
-.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:12px}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-bottom:12px}
+.ctl .card>div+div{margin-top:10px}
+.ttl{font-weight:600;margin-bottom:8px}
 label{display:block;font-size:.85rem;color:var(--mut);margin-bottom:2px}
 select,input[type=range]{width:100%}select{padding:5px;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:6px}
 b.v{color:var(--fg)}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 button{padding:9px 16px;border-radius:8px;border:1px solid var(--bd);background:var(--ego);color:#fff;font-size:.95rem;cursor:pointer}
 button.alt{background:var(--card);color:var(--fg)}
+button:disabled{opacity:.45;cursor:default}
 .views{display:grid;grid-template-columns:3fr 2fr;gap:12px;margin-bottom:12px}
 @media(max-width:760px){.views{grid-template-columns:1fr}}
 canvas{width:100%;height:300px;display:block;background:var(--bg);border-radius:6px}
 .cap{font-size:.8rem;color:var(--mut);margin-top:4px;text-align:center}
-#out{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:4px 16px}
+.meta{display:flex;flex-wrap:wrap;gap:4px 24px}
+#out ul{margin:8px 0 0;padding-left:20px}#out li{margin:3px 0}
+.sep{color:var(--mut);margin:0 8px}
 .ok{color:#2f9e44;font-weight:600}.no{color:#e03131;font-weight:600}
 small{color:var(--mut)}
+/* info icons and popup */
+.info{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;margin-left:4px;vertical-align:middle;
+  border-radius:50%;background:#fff;color:#1c7ed6;border:1.5px solid #1c7ed6;font:700 11px/1 Georgia,serif;cursor:pointer;user-select:none}
+.info:hover,.info:focus{box-shadow:0 0 0 3px rgba(28,126,214,.3);outline:none}
+.tip{display:none;position:absolute;z-index:10;width:300px;max-width:calc(100vw - 16px);padding:10px 30px 10px 12px;
+  background:var(--card);color:var(--fg);border:1px solid var(--bd);border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.28);font-size:.85rem;line-height:1.4}
+.tip .x{position:absolute;top:2px;right:4px;padding:2px 7px;border:0;background:none;color:var(--mut);font-size:20px;line-height:1;cursor:pointer}
+.tip .x:hover{color:var(--fg)}
 </style></head><body>
-<h1>Perception Error Models: interactive visualizer</h1>
-<p class="s">Choose a LiDAR, a perception stage and the target's position, then draw samples from the PEMs.</p>
+<h1>PEMs Interactive Visualizer</h1>
+<p class="s">The Perception Error Models (PEMs) running on this webpage model relevant perception metrics of an <a href="https://github.com/autowarefoundation/autoware_universe">Autoware</a>-based vehicle equipped with three different models of rooftop LiDAR from <a href="https://ouster.com/products/hardware/os2-lidar-sensor">Ouster</a>. The perception metrics modelled by the PEMs include the object detection probability as well as the detected object's position and heading estimation errors and existence probability. As a result, the PEMs let you determine if 1) a target object is detected by the ego-vehicle and 2) if it is detected, how accurate and confident its position and heading estimates are.</p>
 
-<div class="card ctl">
-  <div><label>LiDAR type</label><select id="lidar"><option>OS2-128</option><option>OS2-64</option><option>OS1-64</option></select></div>
-  <div><label>Perception stage</label><select id="stage"><option>detection</option><option>validation</option></select></div>
-  <div><label>Distance: <b class="v" id="dv"></b> m <small id="dm"></small></label><input type="range" id="dist" min="1" max="240" step="1" value="100"></div>
-  <div><label>Angle θ: <b class="v" id="av"></b>°</label><input type="range" id="ang" min="-180" max="180" step="1" value="0"></div>
-  <div><label>Target heading (ground truth): <b class="v" id="hv"></b>°</label><input type="range" id="hdg" min="-180" max="180" step="1" value="0"></div>
+<p class="s">For further information about the PEMs please visit their <a href="https://github.com/umh-networked-systems-lab/PEMs4CAD">Github repository</a> and download the <a href="https://github.com/umh-networked-systems-lab/PEMs4CAD">paper</a>! The Github repository also includes Python and MATLAB implementations of the PEMs ready to use.</p>
+
+<p class="s">To visualize the PEMs in action, choose a LiDAR model and a perception stage, set the target object's position and heading, and start drawing samples!</p>
+
+<div class="ctl">
+  <div class="card">
+    <div class="ttl">LiDAR and perception stage</div>
+    <div><label>LiDAR model<span class="info" data-k="lidar" tabindex="0" role="button" aria-label="More information">i</span></label><select id="lidar"><option>OS2-128</option><option>OS2-64</option><option>OS1-64</option></select></div>
+    <div><label>Perception stage<span class="info" data-k="stage" tabindex="0" role="button" aria-label="More information">i</span></label><select id="stage"><option>Detection</option><option>Validation</option></select></div>
+  </div>
+  <div class="card">
+    <div class="ttl">Target object's relative position<span class="info" data-k="relpos" tabindex="0" role="button" aria-label="More information">i</span></div>
+    <div><label>Distance (d): <b class="v" id="dv"></b> m <small id="dm"></small></label><input type="range" id="dist" min="1" max="240" step="1" value="100"></div>
+    <div><label>Angle (θ): <b class="v" id="av"></b>°</label><input type="range" id="ang" min="-180" max="180" step="1" value="0"></div>
+  </div>
+  <div class="card">
+    <div class="ttl">Target object's heading<span class="info" data-k="heading" tabindex="0" role="button" aria-label="More information">i</span></div>
+    <div><label>Heading (ground truth): <b class="v" id="hv"></b>°</label><input type="range" id="hdg" min="-180" max="180" step="1" value="0"></div>
+  </div>
 </div>
-<div class="btns"><button id="g1">Generate sample</button><button class="alt" id="g100">Generate 100 samples</button></div>
+<div class="btns"><button id="g1">Generate sample</button><button class="alt" id="gp">▶ Play (2 Hz)</button><button class="alt" id="gs">■ Stop</button><button class="alt" id="gc">Clear samples</button></div>
 
 <div class="views">
-  <div class="card"><canvas id="main"></canvas><div class="cap">Overview (ego-vehicle at the origin, x forward, y left)</div></div>
-  <div class="card"><canvas id="zoom"></canvas><div class="cap">Zoom on the target: ground truth (grey) vs. estimate (orange, dashed)</div></div>
+  <div class="card"><canvas id="main"></canvas><div class="cap">Overview: ego-vehicle in blue at the origin (x forward, y left), target object's ground-truth in grey and estimate in orange</div></div>
+  <div class="card"><canvas id="zoom"></canvas><div class="cap">Zoom on the target: ground-truth (grey) vs. estimated (orange)</div></div>
 </div>
 <div class="card" id="out"></div>
-<p class="s" style="margin-top:12px"><small>JavaScript port of the Matlab/Python PEMs. Position and heading errors are sampled as absolute values with a random sign; the existence probability is capped at 1. Distances are limited to each configuration's domain. Where a model diverges near the end of its range, errors can become very large.</small></p>
+<div id="tip" class="tip" role="dialog" aria-live="polite"></div>
 
 <script>
 // ---- Model functions: exponential, shifted exponential, linear ----
 const E=(a,b)=>d=>Math.exp(-Math.pow(a*d,b)), S=(a,b,c)=>d=>a+Math.exp(Math.pow(b*d,c)), L=(a,b)=>d=>a*d+b;
 const CFG={
 "OS2-128":{
- detection:{D:240,p:E(.0057,7.05),xm:S(-.71,.0051,10),xs:S(-.9137,.004486,6.108),ym:L(.0005,.0335),ys:L(0,.0988),hm:S(.6258,.0063,2.2688),hs:S(.0137,.0082,2.3423),em:L(-.002,.8016),es:L(0,.0667)},
- validation:{D:170,p:E(.0081,9.65),xm:L(0,.3),xs:L(0,.0871),ym:L(.0005,.0318),ys:L(.0008,.0296),hm:S(.5632,.0042,1.7398),hs:S(.1008,.0064,1.9705),em:L(-.0016,.8403),es:L(.0003,.0371)}},
+ Detection:{D:240,p:E(.0057,7.05),xm:S(-.71,.0051,10),xs:S(-.9137,.004486,6.108),ym:L(.0005,.0335),ys:L(0,.0988),hm:S(.6258,.0063,2.2688),hs:S(.0137,.0082,2.3423),em:L(-.002,.8016),es:L(0,.0667)},
+ Validation:{D:170,p:E(.0081,9.65),xm:L(0,.3),xs:L(0,.0871),ym:L(.0005,.0318),ys:L(.0008,.0296),hm:S(.5632,.0042,1.7398),hs:S(.1008,.0064,1.9705),em:L(-.0016,.8403),es:L(.0003,.0371)}},
 "OS2-64":{
- detection:{D:190,p:E(.0079,6.05),xm:S(-.3164,.0012,1.349),xs:S(-.8982,.0071,23.8104),ym:L(.0008,.0129),ys:L(.0015,-.0103),hm:S(1.1403,.0074,215.8726),hs:S(.6499,.0075,125.0842),em:L(-.0031,.841),es:L(.0011,-.0396)},
- validation:{D:160,p:E(.0113,6.1),xm:L(-.0003,.7027),xs:L(.0002,.0876),ym:L(.0008,.0123),ys:L(.0009,.0188),hm:S(.529,.0081,1.0384),hs:S(-.3466,.0097,.4994),em:L(-.0021,.8096),es:L(.0006,.0232)}},
+ Detection:{D:190,p:E(.0079,6.05),xm:S(-.3164,.0012,1.349),xs:S(-.8982,.0071,23.8104),ym:L(.0008,.0129),ys:L(.0015,-.0103),hm:S(1.1403,.0074,215.8726),hs:S(.6499,.0075,125.0842),em:L(-.0031,.841),es:L(.0011,-.0396)},
+ Validation:{D:160,p:E(.0113,6.1),xm:L(-.0003,.7027),xs:L(.0002,.0876),ym:L(.0008,.0123),ys:L(.0009,.0188),hm:S(.529,.0081,1.0384),hs:S(-.3466,.0097,.4994),em:L(-.0021,.8096),es:L(.0006,.0232)}},
 "OS1-64":{
- detection:{D:120,p:E(.0145,7.1),xm:S(-.2972,.0012,15.8399),xs:S(-.9369,.0017,1.3642),ym:L(.0009,.0136),ys:L(.0015,.005),hm:S(.8533,.0096,1.9933),hs:S(-.2651,.0133,.9798),em:L(-.0052,.8484),es:L(.0008,.0232)},
- validation:{D:100,p:E(.018,4.8),xm:L(.0017,.6516),xs:L(-.0003,.0868),ym:L(.001,.012),ys:L(.0008,.0237),hm:S(1.0038,.0133,166.8569),hs:S(-.49,.0174,.687),em:L(-.0058,.8607),es:L(.0007,.0242)}}
+ Detection:{D:120,p:E(.0145,7.1),xm:S(-.2972,.0012,15.8399),xs:S(-.9369,.0017,1.3642),ym:L(.0009,.0136),ys:L(.0015,.005),hm:S(.8533,.0096,1.9933),hs:S(-.2651,.0133,.9798),em:L(-.0052,.8484),es:L(.0008,.0232)},
+ Validation:{D:100,p:E(.018,4.8),xm:L(.0017,.6516),xs:L(-.0003,.0868),ym:L(.001,.012),ys:L(.0008,.0237),hm:S(1.0038,.0133,166.8569),hs:S(-.49,.0174,.687),em:L(-.0058,.8607),es:L(.0007,.0242)}}
 };
 const dlim=(t,D)=>{const th=((t%180)+180)%180;return (th<15||th>=165)?D:((th>=15&&th<45)||(th>=135&&th<165))?50:20;};
 const randn=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random());
@@ -121,18 +147,18 @@ function drawZoom(){
   x.fillStyle=css("--mut");x.font="12px system-ui";x.fillText("scale: 1 m = "+s.toFixed(0)+" px",8,h-8);
 }
 function readout(){
-  const d=num("dist"), a=num("ang"), p=cfg().p(d), S0=st.s, th=num("hdg");
-  let t="<div>Detection probability p = <b>"+p.toFixed(3)+"</b></div>";
-  if(st.n)t+="<div>Samples: "+st.n+" ("+st.k+" detected, "+(100*st.k/st.n).toFixed(1)+"%)</div>";
-  if(S0){
-    t+="<div>Object detected? <span class='"+(S0.det?"ok'>YES":"no'>NO")+"</span></div>";
-    if(S0.det){
-      const tx=d*Math.cos(a*Math.PI/180), ty=d*Math.sin(a*Math.PI/180);
-      t+="<div>Est. position: x = <b>"+f(tx+S0.ex,2)+"</b> m, y = <b>"+f(ty+S0.ey,2)+"</b> m</div>"+
-         "<div>Position error: x = "+f(S0.ex,2)+" m, y = "+f(S0.ey,2)+" m</div>"+
-         "<div>Est. heading: <b>"+f(th+S0.eh,1)+"°</b> (error "+f(S0.eh,1)+"°)</div>"+
-         "<div>Existence probability: <b>"+S0.ee.toFixed(2)+"</b></div>";
-    }
+  const d=num("dist"), a=num("ang"), p=cfg().p(d), S0=st.s, th=num("hdg"), sep="<span class='sep'>|</span>";
+  let t="<div class='meta'><span>Detection probability p = <b>"+p.toFixed(3)+"</b></span>";
+  if(st.n)t+="<span>Samples: "+st.n+" ("+st.k+" detected, "+(100*st.k/st.n).toFixed(1)+"%)</span>";
+  if(S0)t+="<span>Object detected? <span class='"+(S0.det?"ok'>YES":"no'>NO")+"</span></span>";
+  t+="</div>";
+  if(S0&&S0.det){
+    const tx=d*Math.cos(a*Math.PI/180), ty=d*Math.sin(a*Math.PI/180);
+    t+="<ul>"+
+      "<li>Estimated position: x = <b>"+f(tx+S0.ex,2)+"</b> m, y = <b>"+f(ty+S0.ey,2)+"</b> m"+sep+
+        "Position error: x = "+f(S0.ex,2)+" m, y = "+f(S0.ey,2)+" m</li>"+
+      "<li>Estimated heading: <b>"+f(th+S0.eh,1)+"°</b>"+sep+"Heading error: "+f(S0.eh,1)+"°</li>"+
+      "<li>Existence probability: <b>"+S0.ee.toFixed(2)+"</b></li></ul>";
   }
   $("out").innerHTML=t;
 }
@@ -143,9 +169,42 @@ function gen(n){
   draw();
 }
 function reset(){st.s=null;st.cloud=[];st.n=0;st.k=0;sync();draw();}
+
+// ---- Play / Stop: continuous generation at 2 Hz ----
+let timer=null;
+function setRun(on){
+  if(on&&!timer) timer=setInterval(()=>gen(1),500);
+  if(!on&&timer){clearInterval(timer);timer=null;}
+  $("gp").disabled=on; $("gs").disabled=!on;
+}
+$("g1").onclick=()=>gen(1);
+$("gp").onclick=()=>{gen(1);setRun(true);};
+$("gs").onclick=()=>setRun(false);
+$("gc").onclick=reset;
+
+// ---- Info icons: popup opens on hover/click/focus and stays until closed with the x ----
+const INFO={
+ lidar:["LiDAR model","Ouster rooftop LiDAR for which the PEMs were calibrated. OS2-128 is the default and recommended choice."],
+ stage:["Perception stage","Autoware's perception module has a detection stage and a validation stage. Validation stage is more conservative and tends to discard unreliable or insufficiently accurate detections."],
+ relpos:["Target object's relative position","Position of the target object in the ego-vehicle's right-hand coordinate system, expressed in polar coordinates (distance d, angle θ)."],
+ heading:["Target object's heading","Ground-truth direction of travel of the target object relative to the ego-vehicle. A heading of 0° means that the target travels in the same direction as the ego-vehicle."]
+};
+const tip=$("tip");
+function openTip(el){
+  const [t,b]=INFO[el.dataset.k];
+  tip.innerHTML='<button class="x" aria-label="Close">×</button><b>'+t+'</b><br>'+b;
+  tip.style.display="block";
+  const r=el.getBoundingClientRect(), w=tip.offsetWidth, vw=document.documentElement.clientWidth;
+  tip.style.left=Math.max(8,Math.min(r.left+scrollX,scrollX+vw-w-8))+"px";
+  tip.style.top=(r.bottom+scrollY+6)+"px";
+}
+document.querySelectorAll(".info").forEach(el=>["mouseenter","click","focus"].forEach(ev=>el.addEventListener(ev,()=>openTip(el))));
+tip.addEventListener("click",e=>{if(e.target.classList.contains("x"))tip.style.display="none";});
+addEventListener("keydown",e=>{if(e.key==="Escape")tip.style.display="none";});
+
 ["lidar","stage","dist","ang","hdg"].forEach(id=>$(id).addEventListener("input",reset));
-$("g1").onclick=()=>gen(1); $("g100").onclick=()=>gen(100);
 addEventListener("resize",draw);
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",draw);
+setRun(false);
 reset();
 </script></body></html>
