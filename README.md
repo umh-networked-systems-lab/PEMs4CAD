@@ -180,12 +180,12 @@ The parameters of these functions are fitted on the collected data and reported 
       <td align="left" rowspan="2">Longitudinal est. error</td>
       <td align="center">Gaussian, <i>μ</i></td>
       <td align="center">Shifted exponential</td>
-      <td align="center">a = −0.71, b = 0.0051, c = 10</td>
+      <td align="center">a = −0.71, b = 0.0051, c = 2</td>
     </tr>
     <tr>
       <td align="center">Gaussian, <i>σ</i></td>
       <td align="center">Shifted exponential</td>
-      <td align="center">a = −0.9137, b = 0.004486, c = 6.108</td>
+      <td align="center">a = −0.9137, b = 0.004486, c = 1.108</td>
     </tr>
     <tr>
       <td align="left" rowspan="2">Lateral est. error</td>
@@ -207,7 +207,7 @@ The parameters of these functions are fitted on the collected data and reported 
     <tr>
       <td align="center">Gaussian, <i>σ</i></td>
       <td align="center">Shifted exponential</td>
-      <td align="center">a = 0.0137, b = 0.0082, c = 2.3423</td>
+      <td align="center">a = 0.0137, b = 0.0082, c = 1.3423</td>
     </tr>
     <tr>
       <td align="left" rowspan="2">Existence probability</td>
@@ -321,7 +321,7 @@ The parameters of these functions are fitted on the collected data and reported 
     <tr>
       <td align="center">Gaussian, <i>σ</i></td>
       <td align="center">Shifted exponential</td>
-      <td align="center">a = −0.8982, b = 0.0071, c = 23.8104</td>
+      <td align="center">a = −0.8982, b = 0.0071, c = 1.8104</td>
     </tr>
     <tr>
       <td align="left" rowspan="2">Lateral est. error</td>
@@ -338,12 +338,12 @@ The parameters of these functions are fitted on the collected data and reported 
       <td align="left" rowspan="2">Heading est. error</td>
       <td align="center">Gaussian, <i>μ</i></td>
       <td align="center">Shifted exponential</td>
-      <td align="center">a = 1.1403, b = 0.0074, c = 215.8726</td>
+      <td align="center">a = 1.1403, b = 0.0074, c = 1.8726</td>
     </tr>
     <tr>
       <td align="center">Gaussian, <i>σ</i></td>
       <td align="center">Shifted exponential</td>
-      <td align="center">a = 0.6499, b = 0.0075, c = 125.0842</td>
+      <td align="center">a = 0.6499, b = 0.0075, c = 1.0842</td>
     </tr>
     <tr>
       <td align="left" rowspan="2">Existence probability</td>
@@ -354,7 +354,7 @@ The parameters of these functions are fitted on the collected data and reported 
     <tr>
       <td align="center">Gaussian, <i>σ</i></td>
       <td align="center">Linear</td>
-      <td align="center">a = 0.0011, b = −0.0396</td>
+      <td align="center">a = 0.0011, b = 0.0396</td>
     </tr>
   </tbody>
 </table>
@@ -525,7 +525,7 @@ The parameters of these functions are fitted on the collected data and reported 
     <tr>
       <td align="center">Gaussian, <i>σ</i></td>
       <td align="center">Linear</td>
-      <td align="center">a = −0.0003, b = 0.0868</td>
+      <td align="center">a = 0.0003, b = 0.0868</td>
     </tr>
     <tr>
       <td align="left" rowspan="2">Lateral est. error</td>
@@ -542,7 +542,7 @@ The parameters of these functions are fitted on the collected data and reported 
       <td align="left" rowspan="2">Heading est. error</td>
       <td align="center">Gaussian, <i>μ</i></td>
       <td align="center">Shifted exponential</td>
-      <td align="center">a = 1.0038, b = 0.0133, c = 166.8569</td>
+      <td align="center">a = 1.0038, b = 0.0133, c = 1.8569</td>
     </tr>
     <tr>
       <td align="center">Gaussian, <i>σ</i></td>
