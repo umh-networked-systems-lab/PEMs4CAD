@@ -6,7 +6,7 @@
 :root{--bg:#fff;--fg:#1a1a1a;--mut:#667;--card:#f4f6f9;--bd:#d5dbe3;--gt:#8a94a3;--ego:#2b6cb0;--est:#e8590c;--grid:#e3e8ee}
 @media (prefers-color-scheme:dark){:root{--bg:#14171c;--fg:#e8eaed;--mut:#9aa4b2;--card:#1d2229;--bd:#323a45;--gt:#7d8795;--ego:#63a4ff;--est:#ff922b;--grid:#2a313b}}
 *{box-sizing:border-box}
-body{margin:0 auto;padding:16px;max-width:1100px;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,sans-serif}
+body{margin:0 auto;padding:16px;max-width:1200px;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,sans-serif}
 h1{font-size:1.4rem;margin:0 0 4px}p.s{color:var(--mut);margin:0 0 14px}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px}
 .ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-bottom:12px}
@@ -19,8 +19,10 @@ b.v{color:var(--fg)}
 button{padding:9px 16px;border-radius:8px;border:1px solid var(--bd);background:var(--ego);color:#fff;font-size:.95rem;cursor:pointer}
 button.alt{background:var(--card);color:var(--fg)}
 button:disabled{opacity:.45;cursor:default}
-.views{display:grid;grid-template-columns:3fr 2fr;gap:12px;margin-bottom:12px}
-@media(max-width:760px){.views{grid-template-columns:1fr}}
+.views{display:grid;grid-template-columns:3fr 2fr 2fr;gap:12px;margin-bottom:12px}
+@media(max-width:980px){.views{grid-template-columns:1fr 1fr}.views>.card:first-child{grid-column:1/-1}}
+@media(max-width:620px){.views{grid-template-columns:1fr}}
+.views select{margin-bottom:6px}#curve{height:262px}
 canvas{width:100%;height:300px;display:block;background:var(--bg);border-radius:6px}
 .cap{font-size:.8rem;color:var(--mut);margin-top:4px;text-align:center}
 .meta{display:flex;flex-wrap:wrap;gap:4px 24px}
@@ -65,6 +67,11 @@ small{color:var(--mut)}
 <div class="views">
   <div class="card"><canvas id="main"></canvas><div class="cap">Overview: ego-vehicle in blue at the origin (x forward, y left), target object's ground-truth in grey and estimate in orange</div></div>
   <div class="card"><canvas id="zoom"></canvas><div class="cap">Zoom on the target: ground-truth (grey) vs. estimated (orange)</div></div>
+  <div class="card">
+    <select id="metric" aria-label="Metric to plot"><option value="p">Object detection probability</option><option value="x">Longitudinal position error</option><option value="y">Lateral position error</option><option value="h">Heading error</option><option value="e">Existence probability</option></select>
+    <canvas id="curve"></canvas>
+    <div class="cap">PEM curves (orange) for the selected LiDAR-perception stage configuration. Blue dots: drawn samples. Dashed line: current distance</div>
+  </div>
 </div>
 <div class="card" id="out"></div>
 <div id="tip" class="tip" role="dialog" aria-live="polite"></div>
@@ -74,14 +81,14 @@ small{color:var(--mut)}
 const E=(a,b)=>d=>Math.exp(-Math.pow(a*d,b)), S=(a,b,c)=>d=>a+Math.exp(Math.pow(b*d,c)), L=(a,b)=>d=>a*d+b;
 const CFG={
 "OS2-128":{
- Detection:{D:240,p:E(.0057,7.05),xm:S(-.71,.0051,10),xs:S(-.9137,.004486,6.108),ym:L(.0005,.0335),ys:L(0,.0988),hm:S(.6258,.0063,2.2688),hs:S(.0137,.0082,2.3423),em:L(-.002,.8016),es:L(0,.0667)},
+ Detection:{D:240,p:E(.0057,7.05),xm:S(-.71,.0051,2),xs:S(-.9137,.004486,1.108),ym:L(.0005,.0335),ys:L(0,.0988),hm:S(.6258,.0063,2.2688),hs:S(.0137,.0082,1.3423),em:L(-.002,.8016),es:L(0,.0667)},
  Validation:{D:170,p:E(.0081,9.65),xm:L(0,.3),xs:L(0,.0871),ym:L(.0005,.0318),ys:L(.0008,.0296),hm:S(.5632,.0042,1.7398),hs:S(.1008,.0064,1.9705),em:L(-.0016,.8403),es:L(.0003,.0371)}},
 "OS2-64":{
- Detection:{D:190,p:E(.0079,6.05),xm:S(-.3164,.0012,1.349),xs:S(-.8982,.0071,23.8104),ym:L(.0008,.0129),ys:L(.0015,-.0103),hm:S(1.1403,.0074,215.8726),hs:S(.6499,.0075,125.0842),em:L(-.0031,.841),es:L(.0011,-.0396)},
+ Detection:{D:190,p:E(.0079,6.05),xm:S(-.3164,.0012,1.349),xs:S(-.8982,.0071,1.8104),ym:L(.0008,.0129),ys:L(.0015,-.0103),hm:S(1.1403,.0074,1.8726),hs:S(.6499,.0075,1.0842),em:L(-.0031,.841),es:L(.0011,.0396)},
  Validation:{D:160,p:E(.0113,6.1),xm:L(-.0003,.7027),xs:L(.0002,.0876),ym:L(.0008,.0123),ys:L(.0009,.0188),hm:S(.529,.0081,1.0384),hs:S(-.3466,.0097,.4994),em:L(-.0021,.8096),es:L(.0006,.0232)}},
 "OS1-64":{
  Detection:{D:120,p:E(.0145,7.1),xm:S(-.2972,.0012,15.8399),xs:S(-.9369,.0017,1.3642),ym:L(.0009,.0136),ys:L(.0015,.005),hm:S(.8533,.0096,1.9933),hs:S(-.2651,.0133,.9798),em:L(-.0052,.8484),es:L(.0008,.0232)},
- Validation:{D:100,p:E(.018,4.8),xm:L(.0017,.6516),xs:L(-.0003,.0868),ym:L(.001,.012),ys:L(.0008,.0237),hm:S(1.0038,.0133,166.8569),hs:S(-.49,.0174,.687),em:L(-.0058,.8607),es:L(.0007,.0242)}}
+ Validation:{D:100,p:E(.018,4.8),xm:L(.0017,.6516),xs:L(.0003,.0868),ym:L(.001,.012),ys:L(.0008,.0237),hm:S(1.0038,.0133,1.8569),hs:S(-.49,.0174,.687),em:L(-.0058,.8607),es:L(.0007,.0242)}}
 };
 const dlim=(t,D)=>{const th=((t%180)+180)%180;return (th<15||th>=165)?D:((th>=15&&th<45)||(th>=135&&th<165))?50:20;};
 const randn=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random());
@@ -94,7 +101,7 @@ function sample(c,d){
 }
 // ---- UI state ----
 const $=id=>document.getElementById(id);
-const st={s:null,cloud:[],n:0,k:0};
+const st={s:null,cloud:[],n:0,k:0,h:[]};
 const cfg=()=>CFG[$("lidar").value][$("stage").value];
 const num=id=>+$(id).value;
 const f=(v,n)=>Number.isFinite(v)?v.toFixed(n):(v>0?"+∞":"−∞");
@@ -162,13 +169,60 @@ function readout(){
   }
   $("out").innerHTML=t;
 }
-function draw(){drawMain();drawZoom();readout();}
+// ---- Curves used by the PEMs (mean and mean ± std as functions of distance) ----
+const METRICS={
+ p:{unit:"",fix:[0,1],mu:c=>c.p},
+ x:{unit:"m",key:"ex",mu:c=>c.xm,sd:c=>c.xs},
+ y:{unit:"m",key:"ey",mu:c=>c.ym,sd:c=>c.ys},
+ h:{unit:"°",key:"eh",mu:c=>c.hm,sd:c=>c.hs},
+ e:{unit:"",key:"ee",fix:[0,1],mu:c=>c.em,sd:c=>c.es}
+};
+const tk=v=>String(+v.toPrecision(2));
+function drawCurves(){
+  const [x,w,h]=setup($("curve")), c=cfg(), M=METRICS[$("metric").value], D=c.D, d0=num("dist");
+  const N=120, ds=Array.from({length:N+1},(_,i)=>D*i/N), fm=M.mu(c), fs=M.sd&&M.sd(c);
+  const mu=ds.map(d=>fm(d)), sd=fs?ds.map(d=>Math.abs(fs(d))):null;
+  let lo,hi;
+  if(M.fix){lo=M.fix[0];hi=M.fix[1]*1.05;}
+  else{ // clip runaway growth near the end of the range so the rest of the curve stays readable
+    const up=mu.map((m,i)=>m+sd[i]).filter(Number.isFinite).sort((a,b)=>a-b);
+    const dn=mu.map((m,i)=>m-sd[i]).filter(Number.isFinite);
+    hi=Math.min(up[up.length-1],6*up[up.length>>1])*1.05; lo=Math.max(Math.min(0,...dn),-hi);
+    if(!(hi>lo))hi=lo+1;
+  }
+  const L0=44,R0=10,T0=10,B0=32,pw=w-L0-R0,ph=h-T0-B0;
+  const px=v=>L0+pw*v/D;
+  const py=v=>{v=Number.isFinite(v)?v:(v>0?1e9:-1e9);return Math.max(-1e5,Math.min(1e5,T0+ph*(1-(v-lo)/(hi-lo))));};
+  x.clearRect(0,0,w,h);x.font="11px system-ui";x.lineWidth=1;
+  for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4,y=py(v);
+    x.strokeStyle=css("--grid");x.beginPath();x.moveTo(L0,y);x.lineTo(L0+pw,y);x.stroke();
+    x.fillStyle=css("--mut");x.textAlign="right";x.fillText(tk(v),L0-5,y+4);}
+  x.textAlign="center";
+  for(let i=0;i<=4;i++)x.fillText(String(Math.round(D*i/4)),px(D*i/4),T0+ph+14);
+  x.fillText("distance (m)",L0+pw/2,h-4);
+  if(M.unit){x.textAlign="left";x.fillText("("+M.unit+")",4,T0+4);}
+  x.save();x.beginPath();x.rect(L0,T0,pw,ph);x.clip();
+  if(sd){x.fillStyle=css("--est")+"33";x.beginPath();
+    ds.forEach((d,i)=>x[i?"lineTo":"moveTo"](px(d),py(mu[i]+sd[i])));
+    for(let i=N;i>=0;i--)x.lineTo(px(ds[i]),py(mu[i]-sd[i]));
+    x.closePath();x.fill();}
+  x.strokeStyle=css("--est");x.lineWidth=2;x.beginPath();
+  ds.forEach((d,i)=>x[i?"lineTo":"moveTo"](px(d),py(mu[i])));x.stroke();
+  x.fillStyle=css("--ego");x.globalAlpha=.55;
+  st.h.forEach(r=>{if(M.key&&!r.det)return;const v=M.key?Math.abs(r[M.key]):(r.det?1:0);
+    x.beginPath();x.arc(px(r.d),py(v),2.5,0,7);x.fill();});
+  x.globalAlpha=1;
+  x.setLineDash([4,3]);x.lineWidth=1;x.strokeStyle=css("--mut");x.beginPath();x.moveTo(px(d0),T0);x.lineTo(px(d0),T0+ph);x.stroke();x.setLineDash([]);
+  x.fillStyle=css("--est");x.beginPath();x.arc(px(d0),py(fm(d0)),4,0,7);x.fill();
+  x.restore();
+}
+function draw(){drawMain();drawZoom();drawCurves();readout();}
 function gen(n){
   const c=cfg(), d=num("dist");
-  for(let i=0;i<n;i++){const r=sample(c,d);st.s=r;st.n++;if(r.det){st.k++;st.cloud.push([r.ex,r.ey]);}}
+  for(let i=0;i<n;i++){const r=sample(c,d);st.s=r;st.n++;if(r.det){st.k++;st.cloud.push([r.ex,r.ey]);}st.h.push({d,...r});if(st.h.length>2000)st.h.shift();}
   draw();
 }
-function reset(){st.s=null;st.cloud=[];st.n=0;st.k=0;sync();draw();}
+function reset(){st.s=null;st.cloud=[];st.n=0;st.k=0;st.h=[];sync();draw();}
 
 // ---- Play / Stop: continuous generation at 2 Hz ----
 let timer=null;
@@ -203,6 +257,7 @@ tip.addEventListener("click",e=>{if(e.target.classList.contains("x"))tip.style.d
 addEventListener("keydown",e=>{if(e.key==="Escape")tip.style.display="none";});
 
 ["lidar","stage","dist","ang","hdg"].forEach(id=>$(id).addEventListener("input",reset));
+$("metric").addEventListener("input",drawCurves);
 addEventListener("resize",draw);
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",draw);
 setRun(false);
