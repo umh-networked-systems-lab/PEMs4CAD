@@ -154,8 +154,8 @@ def get_position_estimation_error(lidar_type, perception_stage, d, theta):
         if lidar_type == "OS2-128":
             if perception_stage == "detection":
                 D_max = 240
-                x_mean = -0.71 + np.exp((0.0051 * d) ** 10)
-                x_std = -0.9137 + np.exp((0.004486 * d) ** 6.108)
+                x_mean = -0.71 + np.exp((0.0051 * d) ** 2)
+                x_std = -0.9137 + np.exp((0.004486 * d) ** 1.108)
                 y_mean = 0.0005 * d + 0.0335
                 y_std = 0 * d + 0.0988
             else:  # validation
@@ -168,7 +168,7 @@ def get_position_estimation_error(lidar_type, perception_stage, d, theta):
             if perception_stage == "detection":
                 D_max = 190
                 x_mean = -0.3164 + np.exp((0.0012 * d) ** 1.3490)
-                x_std = -0.8982 + np.exp((0.0071 * d) ** 23.8104)
+                x_std = -0.8982 + np.exp((0.0071 * d) ** 1.8104)
                 y_mean = 0.0008 * d + 0.0129
                 y_std = 0.0015 * d + -0.0103
             else:  # validation
@@ -187,7 +187,7 @@ def get_position_estimation_error(lidar_type, perception_stage, d, theta):
             else:  # validation
                 D_max = 100
                 x_mean = 0.0017 * d + 0.6516
-                x_std = -0.0003 * d + 0.0868
+                x_std = 0.0003 * d + 0.0868
                 y_mean = 0.0010 * d + 0.0120
                 y_std = 0.0008 * d + 0.0237
         else:
@@ -223,7 +223,7 @@ def get_heading_estimation_error(lidar_type, perception_stage, d, theta):
             if perception_stage == "detection":
                 D_max = 240
                 mu = 0.6258 + np.exp((0.0063 * d) ** 2.2688)
-                sigma = 0.0137 + np.exp((0.0082 * d) ** 2.3423)
+                sigma = 0.0137 + np.exp((0.0082 * d) ** 1.3423)
             else:  # validation
                 D_max = 170
                 mu = 0.5632 + np.exp((0.0042 * d) ** 1.7398)
@@ -231,8 +231,8 @@ def get_heading_estimation_error(lidar_type, perception_stage, d, theta):
         elif lidar_type == "OS2-64":
             if perception_stage == "detection":
                 D_max = 190
-                mu = 1.1403 + np.exp((0.0074 * d) ** 215.8726)
-                sigma = 0.6499 + np.exp((0.0075 * d) ** 125.0842)
+                mu = 1.1403 + np.exp((0.0074 * d) ** 1.8726)
+                sigma = 0.6499 + np.exp((0.0075 * d) ** 1.0842)
             else:  # validation
                 D_max = 160
                 mu = 0.5290 + np.exp((0.0081 * d) ** 1.0384)
@@ -244,7 +244,7 @@ def get_heading_estimation_error(lidar_type, perception_stage, d, theta):
                 sigma = -0.2651 + np.exp((0.0133 * d) ** 0.9798)
             else:  # validation
                 D_max = 100
-                mu = 1.0038 + np.exp((0.0133 * d) ** 166.8569)
+                mu = 1.0038 + np.exp((0.0133 * d) ** 1.8569)
                 sigma = -0.49 + np.exp((0.0174 * d) ** 0.6870)
         else:
             raise PEMsError("validateInputs:notSupported",
@@ -284,7 +284,7 @@ def get_existence_probability(lidar_type, perception_stage, d, theta):
         if perception_stage == "detection":
             D_max = 190
             mu = -0.0031 * d + 0.8410
-            sigma = 0.0011 * d - 0.0396
+            sigma = 0.0011 * d + 0.0396
         else:  # validation
             D_max = 160
             mu = -0.0021 * d + 0.8096
