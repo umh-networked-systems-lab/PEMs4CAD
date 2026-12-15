@@ -6,7 +6,7 @@ switch lidar_type
         if perception_stage == "detection"
             D_max = 240;
             mean = -0.0020 .* d + 0.8016;
-            std = 0 .* d + 0.0667;            
+            std = 0 .* d + 0.0667;          
         else  % validation
             D_max = 170;
             mean = -0.0016 .* d + 0.8403;
@@ -16,7 +16,7 @@ switch lidar_type
         if perception_stage == "detection"
             D_max = 190;            
             mean = -0.0031 .* d + 0.8410;
-            std = 0.0011 .* d - 0.0396;
+            std = 0.0011 .* d + 0.0396;
         else  % validation
             D_max = 160;            
             mean = -0.0021 .* d + 0.8096;

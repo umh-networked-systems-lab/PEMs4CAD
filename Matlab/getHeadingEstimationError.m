@@ -6,7 +6,7 @@ switch lidar_type
         if perception_stage == "detection"
             D_max = 240;
             mean = 0.6258 + exp( (0.0063 .* d) .^ 2.2688 );
-            std = 0.0137 + exp( (0.0082 .* d) .^ 2.3423 );            
+            std = 0.0137 + exp( (0.0082 .* d) .^ 1.3423 );            
         else  % validation
             D_max = 170;
             mean = 0.5632 + exp( (0.0042 .* d) .^ 1.7398 );
@@ -15,8 +15,8 @@ switch lidar_type
     case "OS2-64"
         if perception_stage == "detection"
             D_max = 190;
-            mean = 1.1403 + exp( (0.0074 .* d) .^ 215.8726 );
-            std = 0.6499 + exp( (0.0075 .* d) .^ 125.0842 );
+            mean = 1.1403 + exp( (0.0074 .* d) .^ 1.8726 );
+            std = 0.6499 + exp( (0.0075 .* d) .^ 1.0842 );
         else  % validation
             D_max = 160;
             mean = 0.5290 + exp( (0.0081 .* d) .^ 1.0384 );
@@ -29,7 +29,7 @@ switch lidar_type
             std = -0.2651 + exp( (0.0133 .* d) .^ 0.9798 );
         else  % validation
             D_max = 100;            
-            mean = 1.0038 + exp( (0.0133 .* d) .^ 166.8569 );
+            mean = 0038 + exp( (0.0133 .* d) .^ 1.8569 );
             std = -0.49 + exp( (0.0174 .* d) .^ 0.6870 );
         end
 end

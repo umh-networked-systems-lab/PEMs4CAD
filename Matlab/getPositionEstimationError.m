@@ -5,8 +5,8 @@ switch lidar_type
     case "OS2-128"
         if perception_stage == "detection"
             D_max = 240;
-            x_mean = -0.71 + exp( (0.0051 .* d) .^ 10);
-            x_std = -0.9137 + exp( (0.004486 .* d) .^ (6.108));
+            x_mean = -0.71 + exp( (0.0051 .* d) .^ 2);
+            x_std = -0.9137 + exp( (0.004486 .* d) .^ (1.108));
             y_mean = 0.0005 .* d + 0.0335;
             y_std = 0 .* d + 0.0988;
         else  % validation
@@ -20,8 +20,8 @@ switch lidar_type
         if perception_stage == "detection"
             D_max = 190;
             x_mean = -0.3164 + exp( (0.0012 .* d) .^ 1.3490 );
-            x_std = -0.8982 + exp( (0.0071 .* d) .^ 23.8104 );
-            y_mean = 0.0008 .* d + 0.0129; 
+            x_std = -0.8982 + exp( (0.0071 .* d) .^ 1.8104 );
+            y_mean = 0.0008 .* d + 0.0129;  
             y_std = 0.0015 .* d + -0.0103;
         else  % validation
             D_max = 160;
@@ -40,7 +40,7 @@ switch lidar_type
         else  % validation
             D_max = 100;
             x_mean = 0.0017 .* d + 0.6516; 
-            x_std = -0.0003 .* d + 0.0868;
+            x_std = 0.0003 .* d + 0.0868;
             y_mean = 0.0010 .* d + 0.0120;
             y_std = 0.0008 .* d + 0.0237;
         end
