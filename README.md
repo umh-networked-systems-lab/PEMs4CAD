@@ -1,4 +1,4 @@
-# Open Perception Error Models (PEMs)   for Connected and Autonomous Driving Research [![arXiv](https://img.shields.io/badge/arXiv-XXXX.XXXXX-b31b1b.svg)](https://arxiv.org/abs/XXXX.XXXXX)
+# Open Perception Error Models (PEMs)   for Connected and Autonomous Driving Research [![arXiv](https://img.shields.io/badge/arXiv-2612.23484-b31b1b.svg)](https://arxiv.org/abs/2612.23484)
 This repository contains the first set of openly available PEMs for connected and autonomous driving research. The released PEMs model the following perception metrics:
 - **Object detection probability:** probability that a target object is detected by the ego-vehicle.
 - **Longitudinal position estimation error:** absolute difference between the target object’s ground truth and estimated relative position on the x-axis of the ego-vehicle’s right-hand coordinate system (shown in Fig. 1 below).
