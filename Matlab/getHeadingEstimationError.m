@@ -29,7 +29,7 @@ switch lidar_type
             std = -0.2651 + exp( (0.0133 .* d) .^ 0.9798 );
         else  % validation
             D_max = 100;            
-            mean = 0038 + exp( (0.0133 .* d) .^ 1.8569 );
+            mean = 1.0038 + exp( (0.0133 .* d) .^ 1.8569 );
             std = -0.49 + exp( (0.0174 .* d) .^ 0.6870 );
         end
 end
